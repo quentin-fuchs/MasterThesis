@@ -141,6 +141,22 @@ $PY scripts/ligand_novelty.py fetch --reference-sets data/reference_sets.json --
 $PY scripts/ligand_novelty.py score --reference-sets data/reference_sets.json --cache $W/downloads/train_ligands_ccd.json \
     --test-root $W/Data_raw/posebusters_benchmark_set --out-dir data/novelty
 
+# DiffDock-L's actual training pool (PDBbind + BindingMOAD [+ van-der-Mers]); no pocket axis
+$PY -I scripts/build_diffdock_full_reference.py fetch --work $W/dd_pool          # MOAD index (range request) + vdM list.csv, ~3 min
+$PY -I scripts/build_diffdock_full_reference.py build --work $W/dd_pool --splits-dir $W/SigmaDock-DiffDock-Eval/diffdock/data/splits \
+    --reference-sets data/reference_sets.json --seqres $W/downloads/pdb_seqres/pdb_seqres.txt.gz \
+    --out-json data/dd_pool_reference.json --out-dir $W/dd_pool/fastas
+$PY -I scripts/run_mmseqs.py --query data/test_receptors_allchains.fasta --train-dir $W/dd_pool/fastas --work $W/dd_pool/mmseqs \
+    --models diffdock_pm diffdock_full --evalue 10 --tag _allchains
+for r in diffdock_pm diffdock_full; do
+  $PY -I scripts/pb_identity.py --hits $W/dd_pool/mmseqs/hits_${r}_allchains.m8 --queries data/test_receptors_allchains.fasta \
+      --targets $W/dd_pool/fastas/train_receptors_$r.fasta --out data/novelty/pb_identity_$r.csv
+done
+$PY -I scripts/ligand_novelty.py fetch --reference-sets data/reference_sets.json --cache $W/downloads/train_ligands_ccd.json
+$PY -I scripts/ligand_novelty.py score --reference-sets data/reference_sets.json --cache $W/downloads/train_ligands_ccd.json \
+    --test-root $W/Data_raw/posebusters_benchmark_set --out-dir data/novelty
+$PY -I scripts/run_dd_pool_analysis.py                                           # -> results/dd_pool_*.csv, figures/fig_dd_pool_bins.png
+
 # join, analyse, test
 $PY scripts/build_novelty_table.py --table data/per_complex_table.csv --novelty-dir data/novelty --out data/novelty_table.csv
 $PY scripts/run_direction3.py
