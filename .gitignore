@@ -49,6 +49,8 @@ env/
 !figures/**
 !report/
 !report/**
+# analysis_novelty figures are embedded in RESULTS.md
+!analysis_novelty/figures/*.png
 
 # DiffDock workdir (model weights, configs downloaded at first run)
 diffdock/workdir

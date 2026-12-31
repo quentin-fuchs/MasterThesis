@@ -1,0 +1,31 @@
+
+=== C1  accuracy gate (default configs) ===
+    model            axis   n  rate    rho  ci_lo  ci_hi     p  odds_ratio_per_sd  p_logit  partial_rho  partial_lo  partial_hi  partial_p
+ diffdock     pb_identity 305 0.528 -0.035 -0.148  0.077 0.538              0.967    0.772       -0.045      -0.159       0.069      0.435
+ diffdock   pocket_pident 305 0.528 -0.044 -0.157  0.071 0.449              0.955    0.692       -0.052      -0.162       0.060      0.369
+ diffdock ligand_tanimoto 305 0.528 -0.223 -0.328 -0.114 0.000              0.643    0.000       -0.211      -0.311      -0.095      0.000
+sigmadock     pb_identity 308 0.808  0.168  0.050  0.274 0.003              1.549    0.003        0.168       0.052       0.271      0.003
+sigmadock   pocket_pident 308 0.808  0.178  0.064  0.288 0.002              1.584    0.001        0.178       0.063       0.285      0.002
+sigmadock ligand_tanimoto 308 0.808  0.005 -0.101  0.114 0.924              1.021    0.885        0.007      -0.101       0.123      0.897
+
+=== C2  PoseBusters bins on pb_identity (default configs) ===
+    model      bin   n  top1  top1_lo  top1_hi  mira  mira_lo  mira_hi
+ diffdock   [0,30] 114 0.535    0.489    0.581 0.636    0.630    0.641
+ diffdock  (30,90]  51 0.588    0.517    0.659 0.641    0.635    0.648
+ diffdock (90,100] 140 0.500    0.457    0.543 0.627    0.622    0.632
+sigmadock   [0,30] 116 0.716    0.672    0.759 0.656    0.651    0.660
+sigmadock  (30,90]  52 0.885    0.840    0.929 0.659    0.653    0.666
+sigmadock (90,100] 140 0.857    0.828    0.886 0.649    0.645    0.653
+
+=== C3  rho(MIRA, axis) (default configs) ===
+    model            axis   n    rho  ci_lo  ci_hi     p  mde_rho_80pct_power  n_partial  partial_rho  partial_lo  partial_hi  partial_p
+ diffdock     pb_identity 305 -0.036 -0.153  0.083 0.533                0.171        305       -0.036      -0.156       0.082      0.533
+ diffdock   pocket_pident 305 -0.090 -0.204  0.025 0.116                0.165        305       -0.091      -0.206       0.024      0.114
+ diffdock ligand_tanimoto 305  0.119  0.009  0.232 0.038                0.159        305        0.122       0.007       0.232      0.034
+sigmadock     pb_identity 308 -0.040 -0.150  0.069 0.489                0.157        308       -0.034      -0.140       0.067      0.554
+sigmadock   pocket_pident 308 -0.048 -0.160  0.060 0.399                0.159        308       -0.047      -0.154       0.059      0.413
+sigmadock ligand_tanimoto 308  0.079 -0.028  0.188 0.168                0.156        308        0.068      -0.046       0.176      0.233
+
+=== middle vs top bin, top-1 success (Fisher exact, default configs) ===
+diffdock   (30,90] 0.588 (n=51) vs (90,100] 0.500 (n=140)  diff=-0.088  Fisher p=0.327
+sigmadock  (30,90] 0.885 (n=52) vs (90,100] 0.857 (n=140)  diff=-0.027  Fisher p=0.813

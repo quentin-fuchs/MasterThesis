@@ -12,6 +12,11 @@
 #   conda activate analysis
 #   python -m ipykernel install --user --name analysis --display-name "Python (analysis)"
 #
+# Also covers the training-set-novelty analysis (analysis_novelty/): scikit-learn,
+# statsmodels, pyarrow and pytest are listed at the end. MMseqs2 (sequence search) has
+# no Windows conda build and is NOT in this file -- on Windows run it in WSL, see
+# analysis_novelty/README.md. On Linux: conda install -c bioconda mmseqs2.
+#
 # rdkit pin rationale: 2025.09.6 tested with PoseBusters 0.6.5. Do not upgrade
 # without re-testing SDF loading and symRMSD calculations. The DiffDock env uses
 # 2022.03.3; that version must never enter this env (and this env must never enter
@@ -40,4 +45,9 @@ dependencies:
       - posebusters==0.6.5
       - --extra-index-url https://download.pytorch.org/whl/cpu
       - torch
+      # --- training-set novelty analysis (analysis_novelty/) ---
+      - scikit-learn>=1.3     # bootstrap / partial correlation
+      - statsmodels>=0.14     # binned regression
+      - pyarrow>=14           # parquet for the joined novelty table
+      - pytest>=7.4           # thesis-reproduction regression gate
       #py3Dmol might be needed 

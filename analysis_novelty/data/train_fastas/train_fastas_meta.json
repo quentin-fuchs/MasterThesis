@@ -1,0 +1,35 @@
+{
+ "seqres_sha256": "1f89f105110f955091ed583022d20611df2e510f41cbf17527ca202257ae87d6",
+ "pulled_at": "2026-12-30T12:51Z",
+ "min_len": 20,
+ "models": {
+  "v2020": {
+   "n_reference_ids": 19408,
+   "n_ids_with_protein": 19402,
+   "n_chains": 42862,
+   "n_missing": 6,
+   "missing_ids": [
+    "1jt1",
+    "1qon",
+    "4jdf",
+    "4pox",
+    "4y3b",
+    "5ab1"
+   ]
+  },
+  "diffdock_train": {
+   "n_reference_ids": 17347,
+   "n_ids_with_protein": 17341,
+   "n_chains": 37973,
+   "n_missing": 6,
+   "missing_ids": [
+    "1jt1",
+    "1qon",
+    "4jdf",
+    "4pox",
+    "4y3b",
+    "5ab1"
+   ]
+  }
+ }
+}
